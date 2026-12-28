@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Turn rough task notes into a clear prompt for an AI coding assistant.">
+  <title>Task Shaper — clearer coding tasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Task Shaper home"><span class="brand-mark">↗</span> task shaper</a>
+    <span class="local-note"><span class="dot"></span> Runs in your browser</span>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">A tiny tool for better handoffs</p>
+      <h1>Turn “make it work”<br><em>into a clear next step.</em></h1>
+      <p class="lede">Add the task, useful context, and what “done” means. Get a prompt you can paste into Codex or another coding assistant.</p>
+    </section>
+
+    <section class="workspace" aria-label="Prompt builder">
+      <div class="editor panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Shape the task</h2></div><button class="text-button" id="exampleButton" type="button">Load example</button></div>
+        <label for="task">What do you want done? <span class="required">Required</span></label>
+        <textarea id="task" rows="3" placeholder="Example: Add a dark mode toggle to the settings page."></textarea>
+
+        <label for="context">Project context <span class="optional">Optional</span></label>
+        <textarea id="context" rows="3" placeholder="What should the assistant know about the project or the current problem?"></textarea>
+
+        <div class="two-columns">
+          <div>
+            <label for="constraints">Constraints <span class="optional">Optional</span></label>
+            <textarea id="constraints" rows="4" placeholder="Keep the existing layout. Don't add dependencies."></textarea>
+          </div>
+          <div>
+            <label for="done">How to tell it's done <span class="optional">Optional</span></label>
+            <textarea id="done" rows="4" placeholder="Toggle works, choice is remembered, keyboard accessible."></textarea>
+          </div>
+        </div>
+        <div class="editor-footer"><span id="status" aria-live="polite">Your notes stay on this device.</span><button class="clear-button" id="clearButton" type="button">Clear all</button></div>
+      </div>
+
+      <aside class="preview panel" aria-label="Generated prompt">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Ready to hand off</h2></div><button class="copy-button" id="copyButton" type="button">Copy prompt</button></div>
+        <p class="preview-hint">This updates as you type.</p>
+        <pre id="output" aria-live="polite"></pre>
+        <div class="tip"><span class="tip-icon">✳</span><p><strong>Quick tip</strong><br>Specific constraints and a clear finish line help an assistant make a smaller, safer change.</p></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>Task Shaper</span><span>Free · Offline · No account</span></footer>
+  </main>
+</body>
+</html>
+
